@@ -1,1 +1,163 @@
-here goes info for windows users
+# Setting up MakeFile for Windows
+
+Go through in order, pasting entire list into the appropriate terminal. 
+
+
+## 1. Setup Installation Tools
+
+### Run PowerShell as **Administrator**
+
+##### Install Chocolatey (if not already installed)
+
+```Powershell (Admin)
+Set-ExecutionPolicy Bypass -Scope Process -Force; [System.Net.ServicePointManager]::SecurityProtocol = [System.Net.ServicePointManager]::SecurityProtocol -bor 3072; iex ((New-Object System.Net.WebClient).DownloadString('https://community.chocolatey.org/install.ps1'))
+```
+
+
+##### Install required tools
+
+```Powershell (Admin)
+choco install -y python wsl2
+```
+
+(Optional) For running macro from FreeCAD app (Actual app, not image)
+
+```Powershell
+choco install make		
+```
+
+
+### Run WSL in project directory 
+
+(Optional) If WSL not working properly, reinstall
+
+```bash
+wsl -l -v
+wsl --unregister Ubuntu	    # Replace with full Ubuntu name (Ubuntu / Ubuntu + version number)
+wsl --update
+wsl --install Ubuntu
+```
+
+##### Install dependencies in WSL
+
+```bash
+sudo apt-get update
+sudo apt-get install -y xvfb imagemagick graphviz texlive texlive-fonts-extra latexmk librsvg2-bin wget  
+```
+
+## 2. Setup for FreeCAD Installation
+
+### Download FreeCAD App Image
+
+##### Image only, do not pip/sudo apt install FreeCAD
+
+```bash
+cd ~
+wget -O FreeCAD.AppImage https://github.com/FreeCAD/FreeCAD-Bundle/releases/download/1.0.0/FreeCAD\_1.0.0-conda-Linux-x86\_64-py311.AppImage
+chmod +x FreeCAD.AppImage
+```
+
+
+##### Extract App Image (Will take a while, no progress bar or message)
+
+```bash
+./FreeCAD.AppImage --appimage-extract
+```
+
+
+##### Add to PATH (Environment variable)
+
+```bash
+export PATH=$PWD:$PATH
+```
+
+
+### Python dependencies
+
+
+##### Install libraries
+
+```bash
+sudo apt-get install -y python3-pip python3-matplotlib python3-numpy
+```
+
+
+#### Create freecad-python \& freecadmd wrapper
+
+Note: { << 'EOF' } Stop adding to file when EOF is sent
+
+##### Redirect installation in /usr/bin instead of /mnt/
+
+```bash
+CURRENT_DIR=$(pwd)
+```
+
+
+##### Create freecadcmd with absolute path
+
+```bash
+sudo bash -c "cat > /usr/local/bin/freecadcmd" << EOF
+#!/bin/bash
+xvfb-run -a ${CURRENT_DIR}/squashfs-root/usr/bin/freecad --console "\$@"
+EOF
+sudo chmod +x /usr/local/bin/freecadcmd
+```
+
+
+##### Create freecad-python with absolute path
+
+```bash
+sudo bash -c "cat > /usr/local/bin/freecad-python" << EOF
+#!/bin/bash
+export FREECAD_USER_HOME=/tmp/freecad
+export LD_LIBRARY_PATH=${CURRENT_DIR}/squashfs-root/usr/lib:\$LD_LIBRARY_PATH
+export PYTHONPATH=${CURRENT_DIR}/squashfs-root/usr/lib:${CURRENT_DIR}/squashfs-root/usr/Mod:\$PYTHONPATH
+mkdir -p \$FREECAD_USER_HOME
+xvfb-run -a ${CURRENT_DIR}/squashfs-root/usr/bin/python "\$@"
+EOF
+sudo chmod +x /usr/local/bin/freecad-python
+```
+
+
+## 3. Setup PySpice for Electrical Simulator
+
+### Install ngspice (Version 40)
+
+#### Do not install the latest version as PySpice v1.5 is not compatible with ngspice v42 (as of 10 Feb 2026)
+
+Downgraded to ngspice v40. Only installation from git works.
+
+```bash
+sudo apt-get install -y libtool autoconf automake libreadline-dev
+git clone https://git.code.sf.net/p/ngspice/ngspice /tmp/ngspice-code
+cd /tmp/ngspice-code
+git checkout ngspice-40
+./autogen.sh
+./configure --prefix=/usr/local --with-ngshared --enable-xspice --disable-debug
+make -j$(nproc)
+sudo make install
+rm -rf /tmp/ngspice-code
+```
+
+#### Install PySpice
+
+Requires pip (in wsl) to install. PySpice is not available in Ubuntu.
+
+```bash
+pip install PySpice --break-system-packages
+sudo ln -sf /usr/local/lib/libngspice.so.0 /usr/local/lib/libngspice.so
+echo "/usr/local/lib" | sudo tee /etc/ld.so.conf.d/ngspice.conf
+sudo ldconfig
+```
+
+
+## 4. Begin running make file
+
+In project directory (If not, cd into directory or exit and wsl again)
+
+Use "make help" to see all avaliable functions
+
+
+```bash
+make required-all
+```
