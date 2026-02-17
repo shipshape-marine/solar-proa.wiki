@@ -121,17 +121,21 @@ sudo chmod +x /usr/local/bin/freecad-python
 
 ## 3. Setup PySpice for Electrical Simulator
 
-### Install ngspice (Version 40)
+### Install ngspice (Version 39)
 
-#### Do not install the latest version as PySpice v1.5 is not compatible with ngspice v42 (as of 10 Feb 2026)
+#### Do not install the latest version as PySpice v1.5 will not run with ngspice v42 (as of 10 Feb 2026)
 
-Downgraded to ngspice v40. Only installation from git works.
+Downgraded to ngspice v39. Only installation from git works.
+
+Warning of unsupported version will appear but will function normally.
+
 
 ```bash
+sudo apt remove ngspice
 sudo apt-get install -y libtool autoconf automake libreadline-dev
 git clone https://git.code.sf.net/p/ngspice/ngspice /tmp/ngspice-code
 cd /tmp/ngspice-code
-git checkout ngspice-40
+git checkout ngspice-39
 ./autogen.sh
 ./configure --prefix=/usr/local --with-ngshared --enable-xspice --disable-debug
 make -j$(nproc)
