@@ -131,8 +131,8 @@ Warning of unsupported version will appear but will function normally.
 
 
 ```bash
-sudo apt remove ngspice
-sudo apt-get install -y libtool autoconf automake libreadline-dev
+sudo apt remove -y ngspice
+sudo apt-get install -y libtool autoconf automake libreadline-dev bison flex libx11-dev libxaw7-dev libfftw3-dev
 git clone https://git.code.sf.net/p/ngspice/ngspice /tmp/ngspice-code
 cd /tmp/ngspice-code
 git checkout ngspice-39
@@ -148,6 +148,7 @@ rm -rf /tmp/ngspice-code
 Requires pip (in wsl) to install. PySpice is not available in Ubuntu.
 
 ```bash
+pip uninstall PySpice -y --break-system-packages
 pip install PySpice --break-system-packages
 sudo ln -sf /usr/local/lib/libngspice.so.0 /usr/local/lib/libngspice.so
 echo "/usr/local/lib" | sudo tee /etc/ld.so.conf.d/ngspice.conf
