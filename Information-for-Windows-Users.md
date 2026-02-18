@@ -78,7 +78,8 @@ export PATH=$PWD:$PATH
 ##### Install libraries
 
 ```bash
-sudo apt-get install -y python3-pip python3-matplotlib python3-numpy
+pip install -r requirements.txt --break-system-packages
+./squashfs-root/usr/bin/python -m pip install shipshape==0.9.0
 ```
 
 
