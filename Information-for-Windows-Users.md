@@ -150,6 +150,7 @@ Requires pip (in wsl) to install. PySpice is not available in Ubuntu.
 ```bash
 pip uninstall PySpice -y --break-system-packages
 pip install PySpice --break-system-packages
+[ -f "/usr/local/lib/libngspice.so" ] && echo "NgSpice successfully found in /usr/local/lib"
 sudo ln -sf /usr/local/lib/libngspice.so.0 /usr/local/lib/libngspice.so
 echo "/usr/local/lib" | sudo tee /etc/ld.so.conf.d/ngspice.conf
 sudo ldconfig
