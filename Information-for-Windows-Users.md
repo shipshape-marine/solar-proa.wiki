@@ -20,13 +20,6 @@ Set-ExecutionPolicy Bypass -Scope Process -Force; [System.Net.ServicePointManage
 choco install -y python wsl2
 ```
 
-(Optional) For running macro from FreeCAD app (Actual app, not image)
-
-```Powershell
-choco install make		
-```
-
-
 ### Run WSL in project directory 
 
 (Optional) If WSL not working properly, reinstall
@@ -42,7 +35,7 @@ wsl --install Ubuntu
 
 ```bash
 sudo apt-get update
-sudo apt-get install -y xvfb imagemagick graphviz texlive texlive-fonts-extra latexmk librsvg2-bin wget  
+sudo apt-get install -y xvfb imagemagick graphviz texlive texlive-fonts-extra latexmk librsvg2-bin wget make 
 ```
 
 ## 2. Setup for FreeCAD Installation
