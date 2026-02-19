@@ -161,4 +161,29 @@ Use "make help" to see all avaliable functions
 
 ```bash
 make required-all
+make sync-docs
 ```
+
+
+## 5. Running Jeklly Website Locally
+
+### Run in powershell (Not wsl)
+
+```bash 
+choco install ruby
+```
+
+Restart your computer before proceeding
+
+```bash 
+ridk install
+```
+
+Install all 3 options (base installation, update and dev toolkit)
+
+```bash
+bundle install
+bundle exec jekyll serve
+```
+
+Open ```http://127.0.0.1:4000/``` (Or any other website shown in the terminal if port:4000 is in use)
