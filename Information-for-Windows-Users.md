@@ -35,7 +35,7 @@ wsl --install Ubuntu
 
 ```bash
 sudo apt-get update
-sudo apt-get install -y xvfb imagemagick graphviz texlive texlive-fonts-extra latexmk librsvg2-bin wget make 
+sudo apt-get install -y xvfb imagemagick graphviz texlive texlive-fonts-extra latexmk librsvg2-bin wget make pip
 ```
 
 ## 2. Setup for FreeCAD Installation
@@ -142,6 +142,7 @@ rm -rf /tmp/ngspice-code
 Requires pip (in wsl) to install. PySpice is not available in Ubuntu.
 
 ```bash
+cd ~
 pip uninstall PySpice -y --break-system-packages
 pip install PySpice --break-system-packages
 [ -f "/usr/local/lib/libngspice.so" ] && echo "NgSpice successfully found in /usr/local/lib"
