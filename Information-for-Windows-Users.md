@@ -71,8 +71,13 @@ export PATH=$PWD:$PATH
 ##### Install libraries
 
 ```bash
-pip install -r requirements.txt --break-system-packages
 ./squashfs-root/usr/bin/python -m pip install shipshape==0.9.0
+exit
+```
+
+``` bash
+wsl
+pip install -r requirements.txt --break-system-packages
 ```
 
 
@@ -90,10 +95,12 @@ CURRENT_DIR=$(pwd)
 ##### Create freecadcmd with absolute path
 
 ```bash
-sudo bash -c "cat > /usr/local/bin/freecadcmd" << EOF
+sudo tee /usr/local/bin/freecadcmd > /dev/null << 'EOF'
 #!/bin/bash
-xvfb-run -a ${CURRENT_DIR}/squashfs-root/usr/bin/freecad --console "\$@"
+BASE="$HOME/squashfs-root/usr/bin"
+xvfb-run -a "$BASE/freecadcmd" --console "$@"
 EOF
+
 sudo chmod +x /usr/local/bin/freecadcmd
 ```
 
