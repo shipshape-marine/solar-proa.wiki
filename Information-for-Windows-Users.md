@@ -108,14 +108,20 @@ sudo chmod +x /usr/local/bin/freecadcmd
 ##### Create freecad-python with absolute path
 
 ```bash
-sudo bash -c "cat > /usr/local/bin/freecad-python" << EOF
+sudo tee /usr/local/bin/freecad-python > /dev/null << 'EOF'
 #!/bin/bash
+
+BASE="$HOME/squashfs-root"
+
 export FREECAD_USER_HOME=/tmp/freecad
-export LD_LIBRARY_PATH=${CURRENT_DIR}/squashfs-root/usr/lib:\$LD_LIBRARY_PATH
-export PYTHONPATH=${CURRENT_DIR}/squashfs-root/usr/lib:${CURRENT_DIR}/squashfs-root/usr/Mod:\$PYTHONPATH
-mkdir -p \$FREECAD_USER_HOME
-xvfb-run -a ${CURRENT_DIR}/squashfs-root/usr/bin/python "\$@"
+export LD_LIBRARY_PATH="$BASE/usr/lib:$LD_LIBRARY_PATH"
+export PYTHONPATH="$BASE/usr/lib:$BASE/usr/Mod:$PYTHONPATH"
+
+mkdir -p "$FREECAD_USER_HOME"
+
+xvfb-run -a "$BASE/usr/bin/python" "$@"
 EOF
+
 sudo chmod +x /usr/local/bin/freecad-python
 ```
 
